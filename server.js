@@ -74,6 +74,23 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const USER_NAME = process.env.LIVE_USER_NAME || 'the user';
 const USER_ADDRESS = process.env.LIVE_USER_ADDRESS || 'sir';
 
+// The page labels itself neutrally, because a catalogue install belongs to
+// whoever installed it, not to the author. Set LIVE_PAGE_TITLE (the plugin passes
+// plugins.entries.live-video.page_title) to put your own name on the page.
+const PAGE_TITLE = (process.env.LIVE_PAGE_TITLE || '').trim() || 'Live Video';
+const PAGE_TITLE_HTML = PAGE_TITLE.replace(/[&<>"]/g,
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// index.html ships with the neutral default baked in; every other asset is served
+// untouched, so the substitution touches one document and nothing else.
+function withPageTitle(data) {
+  return Buffer.from(
+    data.toString('utf8')
+      .split('<title>Live Video</title>').join(`<title>${PAGE_TITLE_HTML}</title>`)
+      .split('<h1>Live Video</h1>').join(`<h1>${PAGE_TITLE_HTML}</h1>`),
+    'utf8');
+}
+
 const DEFAULT_PERSONA = [
   'You are a voice assistant with a live camera.',
   'Speak concisely and naturally, in complete sentences.',
@@ -256,7 +273,7 @@ const server = http.createServer((req, res) => {
       headers['set-cookie'] = `${TOKEN_COOKIE}=${encodeURIComponent(presented)}; Path=/; SameSite=Lax`;
     }
     res.writeHead(200, headers);
-    res.end(data);
+    res.end(path.basename(file) === 'index.html' ? withPageTitle(data) : data);
   });
 });
 

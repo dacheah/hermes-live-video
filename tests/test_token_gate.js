@@ -8,6 +8,7 @@
 // ever attached.
 
 const { spawn } = require('child_process');
+const fs = require('fs');
 const http = require('http');
 const path = require('path');
 
@@ -66,6 +67,7 @@ function waitForListen(child) {
       PORT: String(PORT),
       LIVE_TOKEN: TOKEN,
       GEMINI_API_KEY: 'not-a-real-key',
+      LIVE_PAGE_TITLE: 'Test Rig Camera',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -82,6 +84,13 @@ function waitForListen(child) {
 
     const bare = await get('/');
     check('page without a token is refused', bare.status === 403, `status ${bare.status}`);
+
+    check('the page takes its name from LIVE_PAGE_TITLE',
+      page.body.includes('<h1>Test Rig Camera</h1>') && page.body.includes('<title>Test Rig Camera</title>'),
+      'served head/body title');
+    const shipped = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+    check('the shipped page carries no author personalisation', !shipped.includes('JARVIS'),
+      'public/index.html');
 
     const script = await get('/client.js?v=13', { cookie });
     check('client.js is served to the page that holds the cookie', script.status === 200, `status ${script.status}`);

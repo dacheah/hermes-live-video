@@ -69,6 +69,9 @@ DEFAULT_CONFIG = {
     "default_lines": 40,
     "max_lines": 200,
     "window_s": 90,
+    # Name shown on the page the phone opens. Empty means "Live Video", so a
+    # stranger's install is not labelled with somebody else's assistant.
+    "page_title": "",
 }
 
 WATCH_STATE = {
@@ -285,7 +288,7 @@ def _urls(port, token="", bind="127.0.0.1"):
     return urls
 
 
-def _child_env(key, port, bind, token, relay):
+def _child_env(key, port, bind, token, relay, title=""):
     env = {
         k: v for k, v in os.environ.items()
         if _env_allowed(k)
@@ -298,6 +301,10 @@ def _child_env(key, port, bind, token, relay):
     })
     if token:
         env["LIVE_TOKEN"] = token
+    # An explicit page_title wins; leaving it empty lets the relay's own default
+    # ("Live Video") stand, which is what a catalogue install should show.
+    if str(title or "").strip():
+        env["LIVE_PAGE_TITLE"] = str(title).strip()
     return env
 
 
@@ -462,7 +469,7 @@ def handle_start(args, **_kw):
         })
 
     log = _log_file()
-    env = _child_env(key, port, bind, token, relay)
+    env = _child_env(key, port, bind, token, relay, cfg.get("page_title", ""))
     if token:
         _token_file().write_text(token)
         try:

@@ -157,6 +157,7 @@ plugins:
       node_bin: ""                     # default: node on PATH, else Hermes' bundled node
       unit: hermes-live-video          # systemd user unit, if you run it as one
       window_s: 90                     # watch window length used when reading logs
+      page_title: ""                   # name on the phone page; empty = "Live Video"
 ```
 
 Relay-side tuning lives in the environment, not the source:
@@ -165,6 +166,7 @@ Relay-side tuning lives in the environment, not the source:
 |---|---|---|
 | `LIVE_USER_NAME` | `the user` | Name used in relay-injected context |
 | `LIVE_USER_ADDRESS` | `sir` | How the agent addresses you |
+| `LIVE_PAGE_TITLE` | `Live Video` | Name in the phone page's heading and tab (the plugin sets it from `page_title`) |
 | `LIVE_SYSTEM_PROMPT_FILE` | — | Path to a text file with the full system instruction |
 | `WATCH_WINDOW_SECONDS` | `90` | Watch window |
 | `WATCH_HEARTBEAT_MS` | `5000` | Re-check interval; `0` disables heartbeat checks |

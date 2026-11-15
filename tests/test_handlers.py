@@ -289,6 +289,21 @@ class Handlers(unittest.TestCase):
         self.assertEqual(env["LIVE_USER_NAME"], "Tester")
         self.assertIn("PATH", env)
 
+    def test_page_title_reaches_the_relay_and_defaults_to_neutral(self):
+        # A catalogue install belongs to whoever installed it, so the shipped page
+        # carries no author personalisation and the relay's own "Live Video" stands
+        # unless the user names it.
+        page = (tools.PLUGIN_DIR / "public" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("JARVIS", page)
+        self.assertIn("<h1>Live Video</h1>", page)
+
+        default = tools._child_env("gem-key", 8098, "127.0.0.1", "", Path("/relay"))
+        self.assertNotIn("LIVE_PAGE_TITLE", default)
+
+        titled = tools._child_env("gem-key", 8098, "127.0.0.1", "", Path("/relay"),
+                                  "  Den Study Cam  ")
+        self.assertEqual(titled["LIVE_PAGE_TITLE"], "Den Study Cam")
+
     def test_state_lives_under_hermes_home_plugin_data(self):
         home = Path(self.tmp.name) / "hermes-home"
         os.environ["HERMES_HOME"] = str(home)

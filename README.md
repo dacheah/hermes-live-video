@@ -2,6 +2,8 @@
 
 **Point your phone at the room, talk to your agent, and let it see.**
 
+![Live Video: the page answering from the camera](assets/live-page-answer.png)
+
 Live Video gives Hermes a duplex voice conversation with a camera attached. Open a
 page on your phone, speak normally, and the agent answers in under a second while
 watching the feed. When you ask it to tell you that something has come into view, it
@@ -230,8 +232,13 @@ matching fails a test instead of returning an empty answer.
 
 `assets/live-page-answer.png` and `assets/live-page-sighting.png` show the page mid-session —
 the camera in view, the agent answering from the frame, then the sighting spoken once.
+
+![The sighting, spoken once](assets/live-page-sighting.png)
+
 `assets/live-transcript.png` is the relay's own transcript for that session: `WATCH_ARMED`,
 the `VISION_EVENT`, the `WATCH_CHECK` verdict and `WATCH_FIRED visible (check 1, 971 ms)`.
+
+![The relay's transcript for that session](assets/live-transcript.png)
 
 All three are frames from the demo recording described in `docs/demo.md`. The page, the
 model's answers and the transcript rows are real; the camera frames in that recording are

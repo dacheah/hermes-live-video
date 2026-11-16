@@ -212,8 +212,8 @@ view, which is the only configuration that exercises the access token.
 ## Tests
 
 ```bash
-python3 tests/test_handlers.py          # 41 tests, stdlib only
-node tests/test_token_gate.js           # 8 checks: the access token and the page's assets
+python3 tests/test_handlers.py          # 42 tests, stdlib only
+node tests/test_token_gate.js           # 10 checks: the access token, the page's assets, its title
 py tools.py --selftest                  # host self-test: spawn, health, stop, orphans
 node tests/test_verifier.js             # 11 checks against the live API (needs a key)
 hermes plugins validate .               # manifest, capabilities, security scan
@@ -225,6 +225,18 @@ a one-millisecond timeout must return null rather than hang the watch loop.
 
 Fixtures are real relay log lines, not synthesised ones, so a parser that stops
 matching fails a test instead of returning an empty answer.
+
+## Screenshots
+
+`assets/live-page-answer.png` and `assets/live-page-sighting.png` show the page mid-session —
+the camera in view, the agent answering from the frame, then the sighting spoken once.
+`assets/live-transcript.png` is the relay's own transcript for that session: `WATCH_ARMED`,
+the `VISION_EVENT`, the `WATCH_CHECK` verdict and `WATCH_FIRED visible (check 1, 971 ms)`.
+
+All three are frames from the demo recording described in `docs/demo.md`. The page, the
+model's answers and the transcript rows are real; the camera frames in that recording are
+synthetic stand-ins for a desk and a screen, and the voice on the user's own lines is
+synthesised.
 
 ## Licence
 
